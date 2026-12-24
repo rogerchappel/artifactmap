@@ -5,7 +5,7 @@ import type { Ignore } from 'ignore';
 
 const DEFAULT_IGNORES = ['.git/**', 'node_modules/**'];
 const require = createRequire(import.meta.url);
-const ignore = require('ignore') as typeof import('ignore').default;
+const ignore = require('ignore') as (options?: import('ignore').Options) => Ignore;
 
 export async function buildIgnoreMatcher(root: string): Promise<Ignore> {
   const matcher = ignore().add(DEFAULT_IGNORES);
